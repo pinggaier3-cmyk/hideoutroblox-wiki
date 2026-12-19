@@ -8,7 +8,7 @@ inputs:
   site-url:
     description: 'SITE_URL for the build step (CI passes vars.SITE_URL; falls back to the demo domain).'
     required: false
-    default: 'https://anvil.wiki'
+    default: 'https://hideoutroblox.wiki'
 
 runs:
   using: 'composite'

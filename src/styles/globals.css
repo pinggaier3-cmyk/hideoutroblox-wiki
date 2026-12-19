@@ -12,11 +12,11 @@
 @layer base {
   :root {
     /* Light mode theme color — Anvil orange (forge fire). */
-    --brand: 22 90% 52%;
-    --brand-light: 22 90% 62%;
+    --brand: 25 95% 53%;
+    --brand-light: 25 95% 63%;
     /* Split H/S for derived shades (e.g. darker button backgrounds). */
-    --brand-h: 22;
-    --brand-s: 90%;
+    --brand-h: 25;
+    --brand-s: 95%;
     /* Text-safe shade of the brand: --brand at 52% lightness is only 3.1:1
        on white (WCAG AA needs 4.5:1 for text). Derived from the H/S splits,
        so fork themes that only edit --brand/--brand-light stay consistent. */
@@ -25,10 +25,10 @@
 
   .dark {
     /* Dark mode theme color — slightly deeper. */
-    --brand: 22 85% 48%;
-    --brand-light: 22 85% 58%;
-    --brand-h: 22;
-    --brand-s: 85%;
+    --brand: 25 90% 49%;
+    --brand-light: 25 90% 59%;
+    --brand-h: 25;
+    --brand-s: 90%;
     --brand-text: var(--brand-h) var(--brand-s) 52%;
   }
 }
@@ -36,7 +36,7 @@
 /* Other design tokens — these reference --brand, so they auto-follow theme changes. */
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 210 40% 98%;
     --foreground: 222 47% 11%;
     --muted: 210 40% 96%;
     --muted-foreground: 215 16% 47%;
@@ -46,13 +46,14 @@
   }
 
   .dark {
-    --background: 222 47% 7%;
-    --foreground: 210 40% 98%;
-    --muted: 217 33% 14%;
+    /* Cozy-frost survival: charcoal/slate base from the Hideout palette. */
+    --background: 222 47% 11%;
+    --foreground: 214 32% 91%;
+    --muted: 217 33% 17%;
     --muted-foreground: 215 20% 65%;
-    --border: 217 33% 18%;
-    --card: 222 47% 10%;
-    --card-foreground: 210 40% 98%;
+    --border: 215 25% 27%;
+    --card: 221 39% 11%;
+    --card-foreground: 214 32% 91%;
   }
 
   /* AMOLED black (html.dark.black) — pure-black surfaces for OLED phones:

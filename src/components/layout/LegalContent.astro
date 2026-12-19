@@ -17,33 +17,37 @@ const year = new Date().getFullYear();
   page === 'about' && (
     <>
       <p>
-        {site.name} is a fan-made community wiki dedicated to {game}, a {site.game.genre} on{' '}
+        {site.name} is a fan-made community wiki dedicated to {game}, an {site.game.genre} game on{' '}
         {site.game.platform} developed by {site.game.developer}. Our mission is to provide accurate,
         up-to-date guides, tips, and reference material to help players get the most out of the
         game.
       </p>
       <h2>What We Cover</h2>
       <ul>
-        <li>Boss strategies and attack patterns</li>
-        <li>Item locations, stats, and crafting recipes</li>
-        <li>Active redeemable codes (updated daily)</li>
-        <li>Tier lists and build recommendations</li>
-        <li>Progression guides for new and returning players</li>
+        <li>Beginner survival, hygiene, crafting, and cooking</li>
+        <li>All seven classes, perks, and the class tier list</li>
+        <li>Train cars, stations, enemies, and weapons</li>
+        <li>Embers, achievements, and Endless Mode</li>
+        <li>Honest codes status — we never invent redeem codes</li>
       </ul>
-      <h2>Community-Driven</h2>
+      <h2>Unofficial fan wiki</h2>
       <p>
-        This wiki is maintained by volunteers. If you spot an error or have content to contribute,
-        join our Discord and let us know. All content is freely accessible — no account required.
+        {site.legalNotice} All content is freely accessible — no account required. Guides are
+        dated and limited to facts we can source.
       </p>
       <h2>Contact</h2>
       <p>
-        Reach us via our{' '}
-        <a href={site.social.discord} target="_blank" rel="noopener noreferrer">
-          Discord server
-        </a>{' '}
-        or{' '}
+        Play {game} on the{' '}
         <a href={site.social.official} target="_blank" rel="noopener noreferrer">
-          the game's official channels
+          official Roblox game page
+        </a>
+        . Developer announcements also appear on the{' '}
+        <a
+          href="https://www.roblox.com/communities/532274647"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          SleepyGiant Games Roblox group
         </a>
         .
       </p>
@@ -56,7 +60,8 @@ const year = new Date().getFullYear();
     <>
       <p>
         This privacy policy describes how {site.name} ("we", "us", or "our") handles information
-        when you visit this website.
+        when you visit this website. {site.name} is an unofficial fan-made wiki for hideoutroblox.wiki
+        and is not affiliated with SleepyGiant Games or Roblox Corporation.
       </p>
       <h2>Information We Collect</h2>
       <p>
@@ -171,12 +176,9 @@ const year = new Date().getFullYear();
       </p>
       <h2>DMCA / Takedown</h2>
       <p>
-        If you believe any content on this site infringes your copyright, please contact us via our{' '}
-        <a href={site.social.discord} target="_blank" rel="noopener noreferrer">
-          Discord server
-        </a>{' '}
-        with a detailed description of the allegedly infringing material. We will review and respond
-        to valid requests promptly.
+        If you believe any content on this site infringes your copyright, please use the{' '}
+        <a href="/contact/">contact page</a> with a detailed description of the allegedly
+        infringing material. We will review and respond to valid requests promptly.
       </p>
       <h2>Fan-Made Notice</h2>
       <p>{site.legalNotice}</p>
@@ -202,6 +204,16 @@ const year = new Date().getFullYear();
             </a>
           </li>
         )}
+        <li>
+          <strong>SleepyGiant Games Roblox group:</strong>{' '}
+          <a
+            href="https://www.roblox.com/communities/532274647"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            https://www.roblox.com/communities/532274647
+          </a>
+        </li>
         {site.social.discord && (
           <li>
             <strong>Discord:</strong>{' '}

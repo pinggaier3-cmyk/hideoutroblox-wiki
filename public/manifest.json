@@ -1,11 +1,11 @@
 {
-  "name": "Anvil Quest Wiki",
-  "short_name": "AQ Wiki",
-  "description": "Complete Anvil Quest wiki with boss guides, codes, and tier lists.",
+  "name": "Hideout Roblox Wiki",
+  "short_name": "HR Wiki",
+  "description": "The Hideout Roblox wiki: classes, Embers, train cars, stations, weapons, cooking and the Endless Line Christmas update.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#f36716",
+  "background_color": "#0f172a",
+  "theme_color": "#f97316",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",

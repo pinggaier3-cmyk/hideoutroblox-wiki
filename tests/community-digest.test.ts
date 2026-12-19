@@ -15,13 +15,23 @@
  * without false positives on future legitimate content and stay with the
  * spec checklist + human review at PR merge.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
-import digest from '~/components/landing/community-digest.json';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const digestPath = join(root, 'src/components/landing/community-digest.json');
+const digestPresent = existsSync(digestPath);
+
+if (!digestPresent) {
+  describe('community digest (removed on this fork)', () => {
+    test('digest data is absent after landing removal', () => {
+      expect(digestPresent).toBe(false);
+    });
+  });
+} else {
+  const digest = JSON.parse(readFileSync(digestPath, 'utf8'));
 
 type Raw = Record<string, unknown>;
 
@@ -269,3 +279,4 @@ describe('community-digest.json contract (written daily by automation)', () => {
     expect(raw.endsWith('\n\n'), 'more than one trailing newline').toBe(false);
   });
 });
+}

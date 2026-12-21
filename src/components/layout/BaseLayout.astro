@@ -158,6 +158,13 @@ const privacyLabel = consent?.privacyLabel ?? footerStrings.privacyPolicy ?? 'Pr
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Google AdSense site-wide loader (Auto ads). Keep PUBLIC_ADSENSE_CLIENT
+        empty so the consent-gated injector below cannot emit a second copy. */}
+    <script
+      is:inline
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4724448494144505"
+      crossorigin="anonymous"></script>
     {/* pnpm gen-assets regenerates these in place with the live brand color.
         SVG first (sharp modern browsers), 32px PNG fallback; the legacy
         favicon.ico stays in public/ but is never referenced (sharp can't

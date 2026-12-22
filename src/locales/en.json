@@ -3,7 +3,7 @@
   "site": {
     "name": "Hideout Roblox Wiki",
     "shortName": "HR Wiki",
-    "description": "The Hideout Roblox wiki: classes, Embers, train cars, stations, weapons, cooking and the Endless Line Christmas update, all verified.",
+    "description": "The complete Hideout Roblox wiki and guide: classes, train cars, stations, weapons, cooking, Embers, and Endless Mode, all verified.",
     "tagline": "Cozy train survival through the endless freeze",
     "legalNotice": "Hideout Roblox Wiki is an unofficial fan-made wiki. Not affiliated with SleepyGiant Games or Roblox Corporation."
   },
@@ -143,8 +143,8 @@
   },
   "overview": {
     "codes": {
-      "overviewTitle": "Hideout Roblox Codes (December 2026)",
-      "overviewDescription": "Are there Hideout Roblox codes? Current status as of Dec 2026, where new codes will be announced, and how to earn Embers without codes."
+      "overviewTitle": "Hideout Roblox Codes (December 2026) — Working Codes & How to Redeem",
+      "overviewDescription": "Hideout Roblox Codes for December 2026: current working-code status, how redemption works, and where new codes are announced."
     },
     "guide": {
       "overviewTitle": "Hideout Guides",
@@ -181,13 +181,13 @@
   },
   "home": {
     "meta": {
-      "title": "Hideout Roblox Wiki: Codes, Classes, Train Guides & Endless Mode",
-      "description": "The Hideout Roblox wiki: classes, Embers, train cars, stations, weapons, cooking and the Endless Line Christmas update, all verified."
+      "title": "Hideout Roblox Wiki & Guide: Classes, Train, Embers & Endless Mode",
+      "description": "The complete Hideout Roblox wiki and guide: classes, train cars, stations, weapons, cooking, Embers, and Endless Mode, all verified."
     },
     "hero": {
       "badge": "Unofficial fan wiki · verified Dec 20, 2026",
-      "title": "Hideout Roblox Wiki",
-      "description": "Survive the endless freeze: classes, train cars, stations, cooking, weapons, Embers, and the Endless Line Christmas update.",
+      "title": "Hideout Roblox Wiki & Guide",
+      "description": "The complete Hideout Roblox wiki and guide: classes, train cars, stations, cooking, weapons, Embers, and the Endless Line Christmas update.",
       "ctaPrimary": "Play Hideout",
       "ctaSecondary": "Beginner Guide",
       "videoId": ""
@@ -208,10 +208,10 @@
         },
         {
           "number": "2",
-          "title": "Codes Status",
-          "description": "No active codes as of December 20, 2026. Honest status only.",
+          "title": "Hideout Roblox Codes",
+          "description": "December 2026 codes status, redeem notes, and where new codes appear.",
           "icon": "lucide:gift",
-          "href": "/codes/hideout-roblox-codes/"
+          "href": "/codes/"
         },
         {
           "number": "3",
@@ -233,6 +233,10 @@
       "badge": "Popular",
       "title": "Most needed pages",
       "quickLinks": [
+        {
+          "label": "Hideout Roblox Codes",
+          "href": "/codes/"
+        },
         {
           "label": "How to Wash Clothes",
           "href": "/guide/how-to-wash-clothes/"
@@ -257,9 +261,9 @@
       "modules": [
         {
           "order": 1,
-          "name": "Hideout Codes",
+          "name": "Hideout Roblox Codes",
           "description": "Current codes status as of December 20, 2026 — none active.",
-          "href": "/codes/hideout-roblox-codes/",
+          "href": "/codes/",
           "displayType": "labeled-cards",
           "highlights": [
             {

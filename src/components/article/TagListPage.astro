@@ -12,7 +12,7 @@ import { type Locale } from '~/i18n/routing';
 import { getUi } from '~/i18n/ui';
 import { getEntriesByTag, localesForTag, parseEntryId, tagLabelFor } from '~/lib/content';
 import { pageTitle, simpleBreadcrumbJsonLd, urlListJsonLd } from '~/lib/seo';
-import { detailPath, homeUrl, tagPath, tagsPath } from '~/lib/url';
+import { articlePath, homeUrl, tagPath, tagsPath } from '~/lib/url';
 import { siteUrl } from '~/config/site';
 
 interface Props {
@@ -40,7 +40,7 @@ const jsonLd = [
       const parsed = parseEntryId(e.id);
       return {
         title: e.data.title,
-        url: `${siteUrl}${detailPath(parsed?.category ?? '', parsed?.slug ?? '', locale)}`,
+        url: `${siteUrl}${articlePath(parsed?.category ?? '', parsed?.slug ?? '', locale)}`,
       };
     }),
   }),
@@ -86,7 +86,7 @@ const jsonLd = [
             const parsed = parseEntryId(entry.id);
             const category = parsed?.category ?? '';
             return (
-              <a href={detailPath(category, parsed?.slug ?? '', locale)} class="card p-5">
+              <a href={articlePath(category, parsed?.slug ?? '', locale)} class="card p-5">
                 {entry.data.image && <ArticleCover src={entry.data.image} />}
                 <p class="text-xs uppercase tracking-wider text-muted-foreground">{category}</p>
                 <h2 class="mt-1 font-semibold leading-snug">{entry.data.title}</h2>

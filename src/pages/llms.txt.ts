@@ -17,7 +17,7 @@ import { landingLinkEnabled } from '~/config/project';
 import { getCollection } from 'astro:content';
 import { parseEntryId } from '~/lib/content';
 import { defaultLocale } from '~/i18n/routing';
-import { detailPath } from '~/lib/url';
+import { articlePath } from '~/lib/url';
 import { newestFirst } from '~/lib/content-utils';
 import { chaptersForLocale, handbookPath, parseHandbookId, sortChapters } from '~/lib/handbook';
 
@@ -60,7 +60,7 @@ export const GET: APIRoute = async () => {
   for (const e of entries) {
     const parsed = parseEntryId(e.id);
     const slug = parsed?.slug ?? '';
-    const url = `${siteUrl}${detailPath(e.data.category, slug, defaultLocale)}`;
+    const url = `${siteUrl}${articlePath(e.data.category, slug, defaultLocale)}`;
     const summary = e.data.summary ?? e.data.description;
     lines.push(`- [${escapeLinkText(e.data.title)}](${url}): ${oneLine(summary)}`);
   }

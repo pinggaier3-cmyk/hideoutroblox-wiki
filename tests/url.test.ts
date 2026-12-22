@@ -9,6 +9,7 @@ import {
   localizePath,
   listPath,
   detailPath,
+  articlePath,
   homeUrl,
   slugifyTag,
   absoluteUrl,
@@ -70,6 +71,23 @@ describe('url helpers', () => {
     it('builds the correct article URL for each locale', () => {
       expect(detailPath('bosses', 'emberfang', 'en')).toBe('/bosses/emberfang/');
       expect(detailPath('bosses', 'emberfang', ja)).toBe('/ja/bosses/emberfang/');
+    });
+
+    it('keeps the nested codes slug on detailPath (redirect source of truth)', () => {
+      expect(detailPath('codes', 'hideout-roblox-codes', 'en')).toBe(
+        '/codes/hideout-roblox-codes/',
+      );
+    });
+  });
+
+  describe('articlePath', () => {
+    it('serves the sole codes article at the /codes/ hub', () => {
+      expect(articlePath('codes', 'hideout-roblox-codes', 'en')).toBe('/codes/');
+    });
+
+    it('leaves every other article on its nested detail URL', () => {
+      expect(articlePath('bosses', 'emberfang', 'en')).toBe('/bosses/emberfang/');
+      expect(articlePath('guide', 'beginner-guide', 'en')).toBe('/guide/beginner-guide/');
     });
 
     it('handles nested slugs', () => {

@@ -5,6 +5,7 @@
  * Handles:
  *   - /[locale]/[category]            → list page (slug.length === 1)
  *   - /[locale]/[category]/[slug]     → article detail (slug.length > 1)
+ *   - /[locale]/codes                 → the sole codes article when hub mode is on
  *
  * English (default locale, no prefix) is handled by src/pages/[...slug].astro.
  */
@@ -13,7 +14,8 @@ import ArticlePage from '~/components/article/ArticlePage.astro';
 import { CONTENT_TYPES, LEGAL_CONTENT_TYPES } from '~/config/navigation';
 import { isLocale, defaultLocale, locales, type Locale } from '~/i18n/routing';
 import { getEntryWithFallback, localesForEntry, localesForCategory, parseEntryId, type ResolvedEntry } from '~/lib/content';
-import { detailPath, languageAlternates, listPath } from '~/lib/url';
+import { codesHubSlug, isCodesHubArticle } from '~/lib/codes-hub';
+import { articlePath, languageAlternates, listPath } from '~/lib/url';
 
 export async function getStaticPaths() {
   const { getCollection } = await import('astro:content');
@@ -41,6 +43,7 @@ export async function getStaticPaths() {
     for (const entry of published) {
       const parsed = parseEntryId(entry.id);
       if (!parsed || parsed.locale !== locale) continue;
+      if (isCodesHubArticle(parsed.category, parsed.slug)) continue;
       paths.push({ params: { locale, slug: `${parsed.category}/${parsed.slug}` } });
     }
 
@@ -49,6 +52,7 @@ export async function getStaticPaths() {
     for (const entry of published) {
       const parsed = parseEntryId(entry.id);
       if (!parsed || parsed.locale !== defaultLocale) continue;
+      if (isCodesHubArticle(parsed.category, parsed.slug)) continue;
       const slugStr = `${parsed.category}/${parsed.slug}`;
       // Avoid duplicate params (if same slug exists in both locales).
       const exists = paths.some((p) => p.params.locale === locale && p.params.slug === slugStr);
@@ -79,11 +83,18 @@ let view: 'list' | 'article' | 'not-found' = 'not-found';
 let category = '';
 let resolved: ResolvedEntry | null = null;
 
-const articleSlug = parts.slice(1).join('/');
+let articleSlug = parts.slice(1).join('/');
 
 if (parts.length === 1) {
   category = parts[0];
-  view = CONTENT_TYPES.includes(category) ? 'list' : 'not-found';
+  const hubSlug = category === 'codes' ? codesHubSlug() : null;
+  if (hubSlug) {
+    articleSlug = hubSlug;
+    resolved = await getEntryWithFallback(category, articleSlug, locale);
+    view = resolved ? 'article' : 'not-found';
+  } else {
+    view = CONTENT_TYPES.includes(category) ? 'list' : 'not-found';
+  }
 } else {
   category = parts[0];
   if (LEGAL_CONTENT_TYPES.includes(category)) {
@@ -102,16 +113,17 @@ if (view === 'not-found') {
 // invalid, so article alternates cover only locales with a real translated
 // MDX version (localesForEntry). A ja-only article must not emit
 // hreflang="en" pointing at a 404 either.
+const servingCodesHub = view === 'article' && isCodesHubArticle(category, articleSlug);
 const entryLocales = view === 'article' ? await localesForEntry(category, articleSlug) : [];
-const listLocales = view === 'list' ? await localesForCategory(category) : [];
+const listLocales = view === 'list' || servingCodesHub ? await localesForCategory(category) : [];
 const alternates =
-  view === 'list'
+  view === 'list' || servingCodesHub
     ? languageAlternates((loc) => listPath(category, loc), listLocales)
-    : languageAlternates((loc) => detailPath(category, articleSlug, loc), entryLocales);
+    : languageAlternates((loc) => articlePath(category, articleSlug, loc), entryLocales);
 // The language switcher is UI, not a language claim — fallback URLs are real
 // reachable pages, so it offers the union (current locale + translated ones).
 const switcherLocales =
-  view === 'list' ? locales : Array.from(new Set([locale, ...entryLocales]));
+  view === 'list' || servingCodesHub ? locales : Array.from(new Set([locale, ...entryLocales]));
 ---
 
 {view === 'list' && <ListPage locale={locale} category={category} alternates={alternates} />}

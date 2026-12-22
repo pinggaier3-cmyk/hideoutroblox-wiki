@@ -73,7 +73,7 @@ export const site: SiteConfig = {
   name: 'Hideout Roblox Wiki',
   shortName: 'HR Wiki',
   description:
-    'The Hideout Roblox wiki: classes, Embers, train cars, stations, weapons, cooking and the Endless Line Christmas update, all verified.',
+    'The complete Hideout Roblox wiki and guide: classes, train cars, stations, weapons, cooking, Embers, and Endless Mode, all verified.',
   domain: 'hideoutroblox.wiki',
   tagline: 'Cozy train survival through the endless freeze',
   legalNotice:

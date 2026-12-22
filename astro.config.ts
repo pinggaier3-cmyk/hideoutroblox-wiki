@@ -9,6 +9,7 @@ import * as path from 'node:path';
 import { locales, defaultLocale } from './src/i18n/routing';
 import { CONTENT_TYPES } from './src/config/navigation';
 import { fallbackDetailPaths } from './src/lib/fallback-paths';
+import { codesHubSlug } from './src/lib/codes-hub';
 import { landingLinkEnabled } from './src/config/project';
 
 /**
@@ -163,6 +164,17 @@ function buildLastmodMap(
     }
   }
 
+  // Codes hub: the nested article URL 301s to /codes/ and must not sit in
+  // the sitemap. /codes/ itself stays listed and keeps the article lastmod.
+  const hubSlug = codesHubSlug();
+  if (hubSlug) {
+    noindexPaths.add(`/codes/${hubSlug}`);
+    for (const l of locales) {
+      if (l === defaultLocale) continue;
+      noindexPaths.add(`/${l}/codes/${hubSlug}`);
+    }
+  }
+
   // Handbook chapters (docs/handbook/<locale>/<slug>.md) → /landing/docs/<slug>
   // (+ /zh/ prefix). Same frontmatter-driven lastmod contract; the `updated`
   // field is optional, so chapters without it simply keep the default.
@@ -291,6 +303,12 @@ export default defineConfig({
   // production lesson; the terminal fix is 'always' everywhere, NOT a
   // _redirects reverse-301 which loops on CF).
   trailingSlash: 'always',
+  // Local preview twin of the Cloudflare 301s in public/_redirects. Production
+  // still uses _redirects so the nested codes URL returns a real 301.
+  redirects: (() => {
+    const hubSlug = codesHubSlug();
+    return hubSlug ? { [`/codes/${hubSlug}`]: '/codes/' } : {};
+  })(),
   image: {
     // Emit explicit width/height on responsive <Image> output to prevent CLS.
     responsiveStyles: true,

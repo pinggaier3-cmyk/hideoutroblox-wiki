@@ -16,7 +16,7 @@ import { getUi } from '~/i18n/ui';
 import { getEntriesByCategory, parseEntryId } from '~/lib/content';
 import { toDealMerchants } from '~/lib/content-utils';
 import { itemListJsonLd, pageTitle, simpleBreadcrumbJsonLd } from '~/lib/seo';
-import { detailPath, homeUrl, listPath } from '~/lib/url';
+import { articlePath, homeUrl, listPath } from '~/lib/url';
 
 interface Props {
   locale: Locale;
@@ -50,7 +50,7 @@ const entries = await getEntriesByCategory(category, locale);
 const dealView = site.siteType === 'coupon-hub' && category === 'codes' && entries.length > 0;
 const merchants = toDealMerchants(entries).map((m) => ({
   title: m.title,
-  href: detailPath(category, m.slug, locale),
+  href: articlePath(category, m.slug, locale),
   codes: m.codes,
 }));
 
@@ -121,7 +121,7 @@ const jsonLd = [
           {entries.map((entry) => {
             const slug = parseEntryId(entry.id)?.slug ?? '';
             return (
-              <a href={detailPath(category, slug, locale)} class="card p-5">
+              <a href={articlePath(category, slug, locale)} class="card p-5">
                 {entry.data.image && <ArticleCover src={entry.data.image} />}
                 <h2 class="font-semibold leading-snug">{entry.data.title}</h2>
                 <p class="mt-1 line-clamp-2 text-sm text-muted-foreground">

@@ -1,0 +1,4 @@
+# Consolidate the duplicate codes article onto the /codes/ hub.
+# Cloudflare Pages applies these before static assets.
+/codes/hideout-roblox-codes/  /codes/  301
+/codes/hideout-roblox-codes   /codes/  301

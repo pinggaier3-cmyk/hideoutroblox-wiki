@@ -5,6 +5,7 @@
  * Handles:
  *   - /bosses                  → list page (slug.length === 1)
  *   - /bosses/emberfang            → article detail (slug.length > 1)
+ *   - /codes                   → the sole codes article when hub mode is on
  *
  * Non-default locales (/ja/...) are handled by src/pages/[locale]/[...slug].astro.
  */
@@ -13,7 +14,8 @@ import ArticlePage from '~/components/article/ArticlePage.astro';
 import { CONTENT_TYPES, LEGAL_CONTENT_TYPES } from '~/config/navigation';
 import { defaultLocale, type Locale } from '~/i18n/routing';
 import { getEntryWithFallback, localesForEntry, localesForCategory, parseEntryId, type ResolvedEntry } from '~/lib/content';
-import { detailPath, languageAlternates, listPath } from '~/lib/url';
+import { codesHubSlug, isCodesHubArticle } from '~/lib/codes-hub';
+import { articlePath, languageAlternates, listPath } from '~/lib/url';
 
 export async function getStaticPaths() {
   const { getCollection } = await import('astro:content');
@@ -28,10 +30,13 @@ export async function getStaticPaths() {
   }
 
   // Article paths: one per English MDX. Drafts are dev-only (never built).
+  // The codes hub article is served at /codes/, so its nested URL is omitted
+  // here and 301s via public/_redirects.
   for (const entry of all) {
     if (entry.data.draft && !isDev) continue;
     const parsed = parseEntryId(entry.id);
     if (!parsed || parsed.locale !== defaultLocale) continue;
+    if (isCodesHubArticle(parsed.category, parsed.slug)) continue;
     paths.push({ params: { slug: `${parsed.category}/${parsed.slug}` } });
   }
 
@@ -54,7 +59,14 @@ let resolved: ResolvedEntry | null = null;
 
 if (parts.length === 1) {
   category = parts[0];
-  view = CONTENT_TYPES.includes(category) ? 'list' : 'not-found';
+  const hubSlug = category === 'codes' ? codesHubSlug() : null;
+  if (hubSlug) {
+    articleSlug = hubSlug;
+    resolved = await getEntryWithFallback(category, articleSlug, locale);
+    view = resolved ? 'article' : 'not-found';
+  } else {
+    view = CONTENT_TYPES.includes(category) ? 'list' : 'not-found';
+  }
 } else {
   category = parts[0];
   articleSlug = parts.slice(1).join('/');
@@ -79,13 +91,14 @@ if (view === 'not-found') {
 // hreflang="en" pointing at a 404, and an English page never falsely claims
 // another language. (This route is the default locale, so no fallback case
 // exists here.)
+const servingCodesHub = view === 'article' && isCodesHubArticle(category, articleSlug);
 const entryLocales = view === 'article' ? await localesForEntry(category, articleSlug) : [];
-const listLocales = view === 'list' ? await localesForCategory(category) : [];
-const altLocales = view === 'list' ? listLocales : Array.from(new Set([locale, ...entryLocales]));
+const listLocales = view === 'list' || servingCodesHub ? await localesForCategory(category) : [];
+const altLocales = view === 'list' || servingCodesHub ? listLocales : Array.from(new Set([locale, ...entryLocales]));
 const alternates =
-  view === 'list'
+  view === 'list' || servingCodesHub
     ? languageAlternates((loc) => listPath(category, loc), listLocales)
-    : languageAlternates((loc) => detailPath(category, articleSlug, loc), entryLocales);
+    : languageAlternates((loc) => articlePath(category, articleSlug, loc), entryLocales);
 ---
 
 {view === 'list' && <ListPage locale={locale} category={category} alternates={alternates} />}

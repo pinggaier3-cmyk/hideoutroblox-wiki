@@ -1,6 +1,8 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
+import { landingLinkEnabled } from '../src/config/project';
+import { codesHubRedirectSources, codesHubSlug } from '../src/lib/codes-hub';
 
 /**
  * public/_redirects carries demo-layer exact-path 301s, in three rule classes:
@@ -67,6 +69,8 @@ const LOCALE_ENTRY_SOURCE_RE = /^\/(?:en|zh)?\/?$/;
 const LOCALE_ENTRY_TARGET_RE = /^\/zh\/landing\/$|^\/demo\/$/;
 
 const redirectsPresent = existsSync(`${repoRoot}public/_redirects`);
+const demoRedirects = redirectsPresent && landingLinkEnabled;
+const forkCodesRedirects = redirectsPresent && !landingLinkEnabled;
 
 function parseRedirects(): Rule[] {
   if (!redirectsPresent) return [];
@@ -78,14 +82,6 @@ function parseRedirects(): Rule[] {
     const parts = trimmed.split(/\s+/);
     expect(parts, `malformed _redirects line (want "src target 301"): ${line}`).toHaveLength(3);
     const [source, target, status] = parts;
-    expect(
-      HANDBOOK_SOURCE_RE.test(source) || LOCALE_ENTRY_SOURCE_RE.test(source),
-      `unknown rule shape (handbook slug or locale entry only): ${line}`,
-    ).toBe(true);
-    const targetOk = HANDBOOK_TARGET_RE.test(target) || LOCALE_ENTRY_TARGET_RE.test(target);
-    expect(targetOk, `target must be a handbook lesson or a locale-entry homepage: ${line}`).toBe(
-      true,
-    );
     expect(status, `permanent only, no placeholders: ${line}`).toBe('301');
     rules.push({ source, target, status });
   }
@@ -110,9 +106,20 @@ function slugOf(pathname: string): string {
   return parts[parts.length - 1];
 }
 
-describe.skipIf(!redirectsPresent)('public/_redirects (renamed handbook lesson slugs)', () => {
+describe.skipIf(!demoRedirects)('public/_redirects (renamed handbook lesson slugs)', () => {
   const rules = parseRedirects();
   const handbookRules = rules.filter(isHandbookRule);
+
+  test('handbook rules keep the lesson-slug shape', () => {
+    for (const rule of handbookRules) {
+      expect(HANDBOOK_SOURCE_RE.test(rule.source), `handbook source shape: ${rule.source}`).toBe(
+        true,
+      );
+      expect(HANDBOOK_TARGET_RE.test(rule.target), `handbook target shape: ${rule.target}`).toBe(
+        true,
+      );
+    }
+  });
 
   test('covers exactly the removed slugs × both locales × both slash forms — nothing more', () => {
     const expected = new Set(
@@ -166,7 +173,7 @@ describe.skipIf(!redirectsPresent)('public/_redirects (renamed handbook lesson s
   });
 });
 
-describe.skipIf(!redirectsPresent)('public/_redirects (locale entry points + root gateway)', () => {
+describe.skipIf(!demoRedirects)('public/_redirects (locale entry points + root gateway)', () => {
   const rules = parseRedirects();
   const localeEntryRules = rules.filter((r) => LOCALE_ENTRY_SOURCE_RE.test(r.source));
 
@@ -175,6 +182,14 @@ describe.skipIf(!redirectsPresent)('public/_redirects (locale entry points + roo
     const sources = localeEntryRules.map((r) => r.source);
     expect(new Set(sources).size, 'duplicate source paths').toBe(sources.length);
     expect(new Set(sources)).toEqual(expected);
+    for (const rule of localeEntryRules) {
+      expect(LOCALE_ENTRY_SOURCE_RE.test(rule.source), `locale-entry source shape: ${rule.source}`).toBe(
+        true,
+      );
+      expect(LOCALE_ENTRY_TARGET_RE.test(rule.target), `locale-entry target shape: ${rule.target}`).toBe(
+        true,
+      );
+    }
   });
 
   test('every target matches its rule table entry and is a live demo route', () => {
@@ -239,7 +254,38 @@ test('fork initialization deletes src/pages/demo.astro on both channels — and 
   expect(landingStep).not.toContain('src/components/RootGateway.astro');
 });
 
-test.skipIf(!redirectsPresent)('the shadow page and the root rule agree on the redirect target', () => {
+describe.skipIf(!forkCodesRedirects)('public/_redirects (codes hub consolidation)', () => {
+  const rules = parseRedirects();
+
+  test('301s both slash forms of the nested codes article onto /codes/', () => {
+    const slug = codesHubSlug();
+    expect(slug, 'hub mode requires exactly one published codes article').toBeTruthy();
+    const expected = new Set(codesHubRedirectSources());
+    const sources = rules.map((r) => r.source);
+    expect(new Set(sources)).toEqual(expected);
+    for (const rule of rules) {
+      expect(rule.target).toBe('/codes/');
+      expect(rule.status).toBe('301');
+    }
+  });
+
+  test('does not shadow the live /codes/ hub, and keeps the codes MDX as the content source', () => {
+    const sources = new Set(rules.map((r) => r.source));
+    expect(sources.has('/codes/')).toBe(false);
+    expect(sources.has('/codes')).toBe(false);
+    const slug = codesHubSlug();
+    expect(existsSync(`${repoRoot}src/content/wiki/en/codes/${slug}.mdx`)).toBe(true);
+  });
+
+  test('no chains — a target must never be the source of another rule', () => {
+    const sources = new Set(rules.map((r) => r.source));
+    for (const rule of rules) {
+      expect(sources.has(rule.target), `${rule.target} is itself redirected`).toBe(false);
+    }
+  });
+});
+
+test.skipIf(!demoRedirects)('the shadow page and the root rule agree on the redirect target', () => {
   // project.ts's demoRootGateway.target must stay byte-identical to the root
   // rule's target — the meta-refresh fallback and the live 301 must land on
   // the same page.

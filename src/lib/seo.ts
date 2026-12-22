@@ -8,7 +8,7 @@
 import { siteUrl } from '~/config/site';
 import { site } from '~/config/site';
 import { defaultLocale, type Locale } from '~/i18n/routing';
-import { detailPath, homeUrl, listPath } from './url';
+import { articlePath, homeUrl, listPath } from './url';
 
 /** Organization JSON-LD — injected globally in BaseLayout. */
 export function organizationJsonLd() {
@@ -93,7 +93,7 @@ export function articleJsonLd(opts: {
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `${siteUrl}${detailPath(category, slug, locale)}`,
+      '@id': `${siteUrl}${articlePath(category, slug, locale)}`,
     },
   };
 }
@@ -129,7 +129,7 @@ export function breadcrumbJsonLd(opts: {
         '@type': 'ListItem',
         position: 3,
         name: title,
-        item: `${siteUrl}${detailPath(category, slug, locale)}`,
+        item: `${siteUrl}${articlePath(category, slug, locale)}`,
       },
     ],
   };
@@ -187,7 +187,7 @@ export function itemListJsonLd(opts: {
       '@type': 'ListItem',
       position: idx + 1,
       name: item.title,
-      url: `${siteUrl}${detailPath(category, item.slug, locale)}`,
+      url: `${siteUrl}${articlePath(category, item.slug, locale)}`,
     })),
   };
 }

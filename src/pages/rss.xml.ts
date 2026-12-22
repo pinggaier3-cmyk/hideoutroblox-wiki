@@ -15,7 +15,7 @@ import { getCollection } from 'astro:content';
 import { parseEntryId } from '~/lib/content';
 import { newestFirst } from '~/lib/content-utils';
 import { defaultLocale } from '~/i18n/routing';
-import { detailPath } from '~/lib/url';
+import { articlePath } from '~/lib/url';
 
 export const GET: APIRoute = async (context) => {
   const all = await getCollection('wiki');
@@ -44,7 +44,7 @@ export const GET: APIRoute = async (context) => {
         // ABSOLUTE URL — the trailing slash it carries is now CORRECT
         // (trailingSlash:'always'); the historical bug was passing relative
         // links under 'never', where rss added a slash the site 404'd on.
-        link: `${siteUrl}${detailPath(e.data.category, slug, defaultLocale)}`,
+        link: `${siteUrl}${articlePath(e.data.category, slug, defaultLocale)}`,
         categories: [e.data.category],
       };
     }),

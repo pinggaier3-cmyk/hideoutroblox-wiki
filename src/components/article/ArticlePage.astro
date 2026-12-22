@@ -36,8 +36,9 @@ import { getUi } from '~/i18n/ui';
 import { getRelatedEntries, getEntriesByCategory, isPossiblyOutdated, parseEntryId, slugifyTag, estimateReadMinutes, type WikiEntry, type ResolvedEntry } from '~/lib/content';
 import LazyYouTube from '~/components/video/LazyYouTube.astro';
 import SponsorCard from '~/components/article/SponsorCard.astro';
-import { articleJsonLd, breadcrumbJsonLd, pageTitle, videoObjectJsonLd, imageObjectJsonLd, faqPageJsonLd, recipeJsonLd } from '~/lib/seo';
-import { listPath, detailPath, tagPath, homeUrl } from '~/lib/url';
+import { articleJsonLd, breadcrumbJsonLd, simpleBreadcrumbJsonLd, pageTitle, videoObjectJsonLd, imageObjectJsonLd, faqPageJsonLd, recipeJsonLd } from '~/lib/seo';
+import { listPath, articlePath, tagPath, homeUrl } from '~/lib/url';
+import { isCodesHubArticle } from '~/lib/codes-hub';
 import { site } from '~/config/site';
 import { getAuthor } from '~/config/authors';
 
@@ -64,7 +65,12 @@ const navItem = NAVIGATION_CONFIG.find((n) => n.key === entry.data.category);
 const parsed = parseEntryId(entry.id);
 const slug = parsed?.slug ?? '';
 const category = entry.data.category;
-const categoryLabel = overview?.overviewTitle ?? nav[category] ?? category;
+const isCodesHub = isCodesHubArticle(category, slug);
+// Hub mode serves the codes article at /codes/, so the long overview title
+// would duplicate the H1. Keep the short nav label on that page.
+const categoryLabel = isCodesHub
+  ? (nav[category] ?? category)
+  : (overview?.overviewTitle ?? nav[category] ?? category);
 // Preset-only categories (recipes on the game demo) build no list page — the
 // breadcrumb category crumb renders as plain text there. Forks whose
 // navigation includes the category get the full link.
@@ -116,7 +122,7 @@ const readMinutes = estimateReadMinutes(entry.body ?? '', servedLocale);
 // Prev/next within the same category (newest-first list → newer = idx-1).
 // Built from the SERVED locale's list so fallback pages (whose entry lives in
 // the default locale's pool) still get neighbors; links stay locale-prefixed
-// via detailPath(…, locale) — those URLs fall back gracefully by design.
+// via articlePath(…, locale) — those URLs fall back gracefully by design.
 const categoryEntries = await getEntriesByCategory(category, servedLocale);
 const currentIdx = categoryEntries.findIndex((e) => parseEntryId(e.id)?.slug === slug);
 const newerEntry = currentIdx > 0 ? categoryEntries[currentIdx - 1] : null;
@@ -136,14 +142,21 @@ const jsonLd = [
     authorName: entry.data.author,
     authorSameAs: authorInfo?.sameAs,
   }),
-  breadcrumbJsonLd({
-    category,
-    categoryLabel,
-    title: entry.data.title,
-    slug,
-    locale,
-    homeLabel: nav.home,
-  }),
+  isCodesHub
+    ? simpleBreadcrumbJsonLd({
+        pageLabel: entry.data.title,
+        path: listPath(category, locale),
+        locale,
+        homeLabel: nav.home,
+      })
+    : breadcrumbJsonLd({
+        category,
+        categoryLabel: overview?.overviewTitle ?? nav[category] ?? category,
+        title: entry.data.title,
+        slug,
+        locale,
+        homeLabel: nav.home,
+      }),
   // One VideoObject per embedded video — Google Video search eligibility.
   ...(entry.data.videos ?? []).map((videoId: string) =>
     videoObjectJsonLd({
@@ -161,7 +174,7 @@ const jsonLd = [
           name: entry.data.title,
           description: entry.data.description,
           image: coverUrl,
-          url: `${siteUrl}${detailPath(category, slug, locale)}`,
+          url: `${siteUrl}${articlePath(category, slug, locale)}`,
           authorName: entry.data.author,
           datePublished: entry.data.date,
           cuisine: entry.data.recipe.cuisine,
@@ -218,9 +231,12 @@ const jsonLd = [
         where the list page does build. */}
     <nav class="text-sm text-muted-foreground" aria-label={shared.breadcrumbAria ?? 'Breadcrumb'}>
       <a href={homeUrl(locale)} class="hover:text-nav">{nav.home}</a>
-      {categoryHasList ? (
+      {isCodesHub ? (
         <span class="mx-1">/</span>
-        <a href={listPath(category, locale)} class="hover:text-nav">{categoryLabel}</a>
+        <span class="text-foreground">{nav[category] ?? category}</span>
+      ) : categoryHasList ? (
+        <span class="mx-1">/</span>
+        <a href={listPath(category, locale)} class="hover:text-nav">{overview?.overviewTitle ?? nav[category] ?? category}</a>
       ) : (
         <span class="mx-1">/</span>
         <span>{categoryLabel}</span>
@@ -460,7 +476,7 @@ const jsonLd = [
               const relSlug = parseEntryId(rel.id)?.slug ?? '';
               const relCat = rel.data.category;
               return (
-                <a href={detailPath(relCat, relSlug, locale)} class="card p-4">
+                <a href={articlePath(relCat, relSlug, locale)} class="card p-4">
                   <p class="text-xs uppercase tracking-wider text-muted-foreground">{relCat}</p>
                   <h3 class="mt-1 text-sm font-semibold leading-snug">{rel.data.title}</h3>
                   <p class="mt-1 line-clamp-2 text-xs text-muted-foreground">{rel.data.description}</p>
@@ -476,7 +492,7 @@ const jsonLd = [
     {(olderEntry || newerEntry) && (
       <nav class="mt-10 grid gap-3 sm:grid-cols-2" aria-label={shared.paginationAria ?? 'Article pagination'}>
         {olderEntry && (
-          <a href={detailPath(category, parseEntryId(olderEntry.id)?.slug ?? '', locale)} class="card p-4">
+          <a href={articlePath(category, parseEntryId(olderEntry.id)?.slug ?? '', locale)} class="card p-4">
             <p class="flex items-center gap-1 text-xs text-muted-foreground">
               <Icon name="lucide:arrow-left" class="h-3 w-3" />
               {shared.prevArticle}
@@ -486,7 +502,7 @@ const jsonLd = [
         )}
         {newerEntry && (
           <a
-            href={detailPath(category, parseEntryId(newerEntry.id)?.slug ?? '', locale)}
+            href={articlePath(category, parseEntryId(newerEntry.id)?.slug ?? '', locale)}
             class="card p-4 sm:text-right"
           >
             <p class="flex items-center gap-1 text-xs text-muted-foreground sm:justify-end">

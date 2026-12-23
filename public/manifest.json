@@ -1,11 +1,11 @@
 {
-  "name": "Hideout Roblox Wiki",
-  "short_name": "HR Wiki",
+  "name": "Hideout Wiki",
+  "short_name": "Hideout Wiki",
   "description": "The complete Hideout Roblox wiki and guide: classes, train cars, stations, weapons, cooking, Embers, and Endless Mode.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f172a",
-  "theme_color": "#f97316",
+  "theme_color": "#f97415",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",

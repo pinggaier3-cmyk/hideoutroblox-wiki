@@ -70,14 +70,14 @@ export interface SiteConfig {
 }
 
 export const site: SiteConfig = {
-  name: 'Hideout Roblox Wiki',
-  shortName: 'HR Wiki',
+  name: 'Hideout Wiki',
+  shortName: 'Hideout Wiki',
   description:
     'The complete Hideout Roblox wiki and guide: classes, train cars, stations, weapons, cooking, Embers, and Endless Mode, all verified.',
-  domain: 'hideoutroblox.wiki',
+  domain: 'hideoutwiki.com',
   tagline: 'Cozy train survival through the endless freeze',
   legalNotice:
-    'Hideout Roblox Wiki is an unofficial fan-made wiki. Not affiliated with SleepyGiant Games or Roblox Corporation.',
+    'Hideout Wiki is an unofficial fan-made wiki. Not affiliated with SleepyGiant Games or Roblox Corporation.',
   contactEmail: '',
   social: {
     official: 'https://www.roblox.com/games/126585979330205/Hideout',

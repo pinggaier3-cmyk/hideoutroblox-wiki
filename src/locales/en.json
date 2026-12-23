@@ -1,11 +1,11 @@
 {
   "$schema": "../../docs/home.schema.json",
   "site": {
-    "name": "Hideout Roblox Wiki",
-    "shortName": "HR Wiki",
+    "name": "Hideout Wiki",
+    "shortName": "Hideout Wiki",
     "description": "The complete Hideout Roblox wiki and guide: classes, train cars, stations, weapons, cooking, Embers, and Endless Mode, all verified.",
     "tagline": "Cozy train survival through the endless freeze",
-    "legalNotice": "Hideout Roblox Wiki is an unofficial fan-made wiki. Not affiliated with SleepyGiant Games or Roblox Corporation."
+    "legalNotice": "Hideout Wiki is an unofficial fan-made wiki. Not affiliated with SleepyGiant Games or Roblox Corporation."
   },
   "nav": {
     "home": "Home",
@@ -181,12 +181,12 @@
   },
   "home": {
     "meta": {
-      "title": "Hideout Roblox Wiki & Guide: Classes, Train, Embers & Endless Mode",
+      "title": "Hideout Wiki & Roblox Guide: Classes, Train, Embers & Endless Mode",
       "description": "The complete Hideout Roblox wiki and guide: classes, train cars, stations, weapons, cooking, Embers, and Endless Mode, all verified."
     },
     "hero": {
       "badge": "Unofficial fan wiki · verified Dec 20, 2026",
-      "title": "Hideout Roblox Wiki & Guide",
+      "title": "Hideout Wiki & Roblox Guide",
       "description": "The complete Hideout Roblox wiki and guide: classes, train cars, stations, cooking, weapons, Embers, and the Endless Line Christmas update.",
       "ctaPrimary": "Play Hideout",
       "ctaSecondary": "Beginner Guide",
@@ -424,7 +424,7 @@
     "termsOfService": "Terms of Service",
     "copyright": "Copyright",
     "contact": "Contact",
-    "copyrightText": "© 2026 Hideout Roblox Wiki. Unofficial fan site, not affiliated with SleepyGiant Games or Roblox Corporation.",
+    "copyrightText": "© 2026 Hideout Wiki. Unofficial fan site, not affiliated with SleepyGiant Games or Roblox Corporation.",
     "community": "Community",
     "legal": "Legal"
   }

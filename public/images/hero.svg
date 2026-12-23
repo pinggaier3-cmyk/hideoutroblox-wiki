@@ -6,6 +6,6 @@
     </linearGradient>
   </defs>
   <rect width="1200" height="630" fill="url(#g)"/>
-  <text x="600" y="300" font-family="system-ui, sans-serif" font-size="64" font-weight="bold" fill="#fff" text-anchor="middle">Hideout Roblox Wiki</text>
-  <text x="600" y="370" font-family="system-ui, sans-serif" font-size="28" fill="#67e8f9" text-anchor="middle">hideoutroblox.wiki</text>
+  <text x="600" y="300" font-family="system-ui, sans-serif" font-size="64" font-weight="bold" fill="#fff" text-anchor="middle">Hideout Wiki</text>
+  <text x="600" y="370" font-family="system-ui, sans-serif" font-size="28" fill="#67e8f9" text-anchor="middle">hideoutwiki.com</text>
 </svg>

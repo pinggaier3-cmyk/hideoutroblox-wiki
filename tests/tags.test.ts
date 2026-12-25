@@ -1,7 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { videoObjectJsonLd, urlListJsonLd, imageObjectJsonLd } from '~/lib/seo';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { videoObjectJsonLd, urlListJsonLd, imageObjectJsonLd, pageTitle } from '~/lib/seo';
 import { slugifyTag, tagPath, tagsPath, recentPath } from '~/lib/url';
+import { fallbackTagSeo, resolveTagSeo } from '~/lib/tag-seo';
 import type { Locale } from '~/i18n/routing';
+import en from '~/locales/en.json';
 
 const ja = 'ja' as Locale;
 
@@ -88,5 +92,73 @@ describe('urlListJsonLd', () => {
       url: 'https://example.com/bosses/a',
     });
     expect(json.itemListElement[1].position).toBe(2);
+  });
+});
+
+describe('tag SEO copy', () => {
+  const src = (rel: string) =>
+    readFileSync(fileURLToPath(new URL(`../${rel}`, import.meta.url)), 'utf8');
+
+  it('uses the dedicated hygiene title and a 120-155 character description', () => {
+    const hygiene = en.tags.hygiene;
+    expect(hygiene.title).toBe('Hideout Hygiene Guide — Laundry, Showers & Cleanliness');
+    expect(hygiene.description.length).toBeGreaterThanOrEqual(120);
+    expect(hygiene.description.length).toBeLessThanOrEqual(155);
+    expect(pageTitle(hygiene.title)).toBe(hygiene.title);
+    expect(hygiene.title.length).toBeLessThanOrEqual(60);
+  });
+
+  it('gives every registered tag a topic-specific title and description', () => {
+    for (const [slug, copy] of Object.entries(en.tags)) {
+      expect(copy.title.length, slug).toBeLessThanOrEqual(60);
+      expect(copy.title, slug).toContain('Hideout');
+      expect(copy.description.length, slug).toBeGreaterThanOrEqual(120);
+      expect(copy.description.length, slug).toBeLessThanOrEqual(155);
+      expect(copy.description, slug).not.toContain('All Tags');
+      expect(copy.description, slug).not.toContain('Cozy train survival');
+    }
+  });
+
+  it('falls back to game-named copy instead of the old tagline boilerplate', () => {
+    const copy = fallbackTagSeo('hygiene', 'Hideout');
+    expect(copy.title).toContain('Hideout');
+    expect(copy.description.length).toBeGreaterThanOrEqual(120);
+    expect(copy.description.length).toBeLessThanOrEqual(155);
+    expect(copy.description).not.toContain('All Tags');
+    const resolved = resolveTagSeo('hygiene', 'hygiene', en.tags, 'Hideout');
+    expect(resolved.title).toBe(en.tags.hygiene.title);
+  });
+
+  it('TagListPage no longer builds the generic All Tags meta description', () => {
+    const page = src('src/components/article/TagListPage.astro');
+    expect(page).toContain('resolveTagSeo');
+    expect(page).not.toContain('shared.allTags} · ${ui.site.tagline}');
+  });
+});
+
+describe('priority page snippets and internal links', () => {
+  it('keeps FAQ, guide, and codes titles within 60 characters', () => {
+    expect(en.home.faq.title.length).toBeLessThanOrEqual(60);
+    expect(en.overview.guide.overviewTitle.length).toBeLessThanOrEqual(60);
+    expect(en.overview.codes.overviewTitle.length).toBeLessThanOrEqual(60);
+  });
+
+  it('keeps FAQ, guide, and codes descriptions in the 120-155 character window', () => {
+    for (const text of [
+      en.home.faq.description,
+      en.overview.guide.overviewDescription,
+      en.overview.codes.overviewDescription,
+    ]) {
+      expect(text.length).toBeGreaterThanOrEqual(120);
+      expect(text.length).toBeLessThanOrEqual(155);
+      expect(text.toLowerCase()).not.toContain('none working');
+    }
+  });
+
+  it('links the homepage and guide hub to codes, hygiene, and FAQ', () => {
+    const popular = en.home.popular.quickLinks.map((link) => link.href);
+    expect(popular).toEqual(expect.arrayContaining(['/codes/', '/tags/hygiene/', '/faq/']));
+    const related = en.overview.guide.relatedLinks.map((link) => link.href);
+    expect(related).toEqual(['/codes/', '/tags/hygiene/', '/faq/']);
   });
 });

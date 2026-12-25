@@ -12,8 +12,9 @@ import { type Locale } from '~/i18n/routing';
 import { getUi } from '~/i18n/ui';
 import { getEntriesByTag, localesForTag, parseEntryId, tagLabelFor } from '~/lib/content';
 import { pageTitle, simpleBreadcrumbJsonLd, urlListJsonLd } from '~/lib/seo';
-import { articlePath, homeUrl, tagPath, tagsPath } from '~/lib/url';
-import { siteUrl } from '~/config/site';
+import { resolveTagSeo, type TagSeoCopy } from '~/lib/tag-seo';
+import { articlePath, homeUrl, localizePath, tagPath, tagsPath } from '~/lib/url';
+import { site, siteUrl } from '~/config/site';
 
 interface Props {
   locale: Locale;
@@ -26,8 +27,11 @@ const nav = ui.nav;
 const shared = ui.shared;
 
 const label = await tagLabelFor(tagSlug, locale);
-const title = label ?? tagSlug;
-const description = `${title} — ${shared.allTags} · ${ui.site.tagline}`;
+const tagLabel = label ?? tagSlug;
+const tagCopies = ui.tags as Record<string, TagSeoCopy> | undefined;
+const seo = resolveTagSeo(tagSlug, tagLabel, tagCopies, site.game.name);
+const title = seo.title;
+const description = seo.description;
 
 const entries = await getEntriesByTag(tagSlug, locale);
 // Tag pages don't fall back — only offer languages where the tag exists.
@@ -44,7 +48,12 @@ const jsonLd = [
       };
     }),
   }),
-  simpleBreadcrumbJsonLd({ pageLabel: title, path: tagPath(tagSlug, locale), locale, homeLabel: nav.home }),
+  simpleBreadcrumbJsonLd({
+    pageLabel: title,
+    path: tagPath(tagSlug, locale),
+    locale,
+    homeLabel: nav.home,
+  }),
 ];
 ---
 
@@ -63,15 +72,35 @@ const jsonLd = [
         <span class="mx-1">/</span>
         <a href={tagsPath(locale)} class="hover:text-nav">{shared.allTags}</a>
         <span class="mx-1">/</span>
-        <span class="text-foreground">{title}</span>
+        <span class="text-foreground">{tagLabel}</span>
       </nav>
-      <div class="mt-2 flex items-center gap-3">
-        <Icon name="lucide:tag" class="h-7 w-7 text-nav" />
-        <h1 class="text-3xl font-extrabold tracking-tight">#{title}</h1>
-        <span class="rounded-full bg-muted px-2.5 py-0.5 text-sm text-muted-foreground">
-          {entries.length} {shared.articlesCount}
+      <div class="mt-2 flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-3">
+        <div class="flex min-w-0 items-start gap-3">
+          <Icon name="lucide:tag" class="mt-1 h-7 w-7 shrink-0 text-nav" />
+          <h1 class="min-w-0 text-3xl font-extrabold tracking-tight">{title}</h1>
+        </div>
+        <span
+          class="w-fit shrink-0 whitespace-nowrap rounded-full bg-muted px-2.5 py-0.5 text-sm text-muted-foreground sm:ml-auto"
+        >
+          {entries.length}
+          {shared.articlesCount}
         </span>
       </div>
+      <p class="mt-2 max-w-2xl text-muted-foreground">{seo.intro}</p>
+      {
+        seo.links.length > 0 && (
+          <p class="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+            {seo.links.map((link) => (
+              <a
+                href={localizePath(link.href, locale)}
+                class="inline-flex min-h-6 items-center text-nav hover:underline"
+              >
+                {link.label}
+              </a>
+            ))}
+          </p>
+        )
+      }
     </header>
 
     {

@@ -101,7 +101,7 @@
     "gallery": "Gallery",
     "gameVersion": "Game version",
     "allTags": "All Tags",
-    "tagsIndexDescription": "Browse all articles by topic.",
+    "tagsIndexDescription": "Browse Hideout Wiki articles by topic, including hygiene and laundry, codes, classes, crafting, cooking, and Endless Mode guides.",
     "articlesCount": "articles",
     "recentTitle": "Recent Updates",
     "recentDescription": "The latest articles and updates across the wiki, newest first.",
@@ -139,16 +139,31 @@
     "feedbackNo": "No",
     "breadcrumbAria": "Breadcrumb",
     "wikiNavAria": "Wiki navigation",
-    "paginationAria": "Article pagination"
+    "paginationAria": "Article pagination",
+    "relatedPages": "Related pages"
   },
   "overview": {
     "codes": {
-      "overviewTitle": "Hideout Roblox Codes (December 2026) — Working Codes & How to Redeem",
-      "overviewDescription": "Hideout Roblox Codes for December 2026: current working-code status, how redemption works, and where new codes are announced."
+      "overviewTitle": "Hideout Roblox Codes: December 2026 Status",
+      "overviewDescription": "Hideout Roblox codes checked December 20, 2026: current publish status, how redeeming would work, where new codes appear, and Ember earning without codes."
     },
     "guide": {
-      "overviewTitle": "Hideout Guides",
-      "overviewDescription": "Beginner survival, how to wash clothes, Endless Mode, crafting recipes, and cooking guides for Hideout on Roblox."
+      "overviewTitle": "Hideout Guides: Beginner, Laundry, Crafting & Cooking",
+      "overviewDescription": "Hideout Roblox guides covering first-run survival, washing clothes and showers, crafting recipes, cooking, and Endless Mode. Verified December 20, 2026.",
+      "relatedLinks": [
+        {
+          "label": "Hideout Roblox Codes",
+          "href": "/codes/"
+        },
+        {
+          "label": "Hygiene, laundry, and showers",
+          "href": "/tags/hygiene/"
+        },
+        {
+          "label": "Hideout FAQ: saves, classes, and codes",
+          "href": "/faq/"
+        }
+      ]
     },
     "classes": {
       "overviewTitle": "Hideout Classes",
@@ -236,6 +251,14 @@
         {
           "label": "Hideout Roblox Codes",
           "href": "/codes/"
+        },
+        {
+          "label": "Hygiene, laundry, and showers",
+          "href": "/tags/hygiene/"
+        },
+        {
+          "label": "Hideout FAQ: saves, classes, and codes",
+          "href": "/faq/"
         },
         {
           "label": "How to Wash Clothes",
@@ -376,8 +399,8 @@
       ]
     },
     "faq": {
-      "title": "Hideout Roblox FAQ: Codes, Classes, Saves & Endless Mode",
-      "description": "Hideout Roblox FAQ, verified Dec 20 2026: free to play, 5-player runs, no active codes, save slots, best class, and Endless Mode Embers.",
+      "title": "Hideout FAQ: Saves, Codes, Classes & Endless Mode",
+      "description": "Hideout Roblox FAQ: is the game free, can you save progress, are there codes, what is the best class, and does Endless Mode give Embers?",
       "items": [
         {
           "question": "Is Hideout free to play?",
@@ -427,5 +450,320 @@
     "copyrightText": "© 2026 Hideout Wiki. Unofficial fan site, not affiliated with SleepyGiant Games or Roblox Corporation.",
     "community": "Community",
     "legal": "Legal"
+  },
+  "tags": {
+    "achievements": {
+      "title": "Hideout Achievements: Badges, Embers & Secret Unlocks",
+      "description": "Hideout achievements and badges: 37 in-game achievements, Ember and XP rewards, hidden unlocks, and the Welcome Roblox badge.",
+      "intro": "Hideout lists 37 achievements, including hidden unlocks. Achievements award Embers and XP, and Welcome is the Roblox platform badge.",
+      "links": [
+        {
+          "label": "Hideout Embers and achievements",
+          "href": "/embers/earn-embers/"
+        }
+      ]
+    },
+    "beginner": {
+      "title": "Hideout Beginner Guides: First Run, Fuel & Survival",
+      "description": "Hideout beginner guides for a first Roblox run: Pine Creek tasks, fuel, food, beds, nights, and the four survival needs.",
+      "intro": "A first Hideout run starts at Pine Creek. Fuel the train, find food, make the beds, then cover Hunger, Warmth, Rest, and Hygiene.",
+      "links": [
+        {
+          "label": "Hideout beginner guide",
+          "href": "/guide/beginner-guide/"
+        },
+        {
+          "label": "Hideout guides hub",
+          "href": "/guide/"
+        }
+      ]
+    },
+    "christmas": {
+      "title": "Hideout Christmas Event: Endless Line Update Dates",
+      "description": "Hideout Christmas event notes: Endless Line update dates, Endless Mode, and the Roblox event window that runs until January 9.",
+      "intro": "The Endless Line update landed with Endless Mode. The Christmas event window on Roblox runs until January 9.",
+      "links": [
+        {
+          "label": "Hideout Endless Mode guide",
+          "href": "/guide/endless-mode/"
+        }
+      ]
+    },
+    "classes": {
+      "title": "Hideout Classes: Costs, Perks, Kits & Best Picks",
+      "description": "Hideout class guides: all 7 classes with Ember prices, level unlocks, starter kits, perks, talents, and solo or co-op picks.",
+      "intro": "Hideout has seven classes. Survivor is free. Cook is the first purchase, and Medic plus Guard unlock at level 10.",
+      "links": [
+        {
+          "label": "All 7 Hideout classes",
+          "href": "/classes/all-classes/"
+        },
+        {
+          "label": "Hideout class tier list",
+          "href": "/tier-list/class-tier-list/"
+        }
+      ]
+    },
+    "codes": {
+      "title": "Hideout Codes Articles: Status, Redeem & Embers",
+      "description": "Hideout codes articles: December 2026 publish status, redeem notes, announcement channels, and how to earn Embers without codes.",
+      "intro": "This tag collects Hideout codes coverage. Check the dated codes page for publish status, redeem notes, and Ember earning without codes.",
+      "links": [
+        {
+          "label": "Hideout Roblox Codes",
+          "href": "/codes/"
+        },
+        {
+          "label": "Hideout FAQ: saves, classes, and codes",
+          "href": "/faq/"
+        }
+      ]
+    },
+    "combat": {
+      "title": "Hideout Combat Guides: Weapons, Nights & Frostbitten",
+      "description": "Hideout combat guides: guns, melee weapons, ammo, Frostbitten nights, and how heat, light, and noise draw enemies on a run.",
+      "intro": "Nights bring Frostbitten that hunt heat and light. Weapon choice, ammo, and noise all matter once the train stops.",
+      "links": [
+        {
+          "label": "Hideout weapons and tier list",
+          "href": "/weapons/all-weapons/"
+        },
+        {
+          "label": "Hideout Frostbitten enemies",
+          "href": "/enemies/frostbitten/"
+        }
+      ]
+    },
+    "cooking": {
+      "title": "Hideout Cooking Guides: Recipes, Dishes & Food Buffs",
+      "description": "Hideout cooking guides: pot, pan, and kettle recipes, hunger values, servings, food buffs, and the water needed for meals.",
+      "intro": "Cooking fills Hunger. Pot meals and drinks need water, and overcooking or wrong ingredients waste food.",
+      "links": [
+        {
+          "label": "Hideout cooking recipes",
+          "href": "/guide/cooking/"
+        },
+        {
+          "label": "Hideout crafting guide",
+          "href": "/guide/crafting/"
+        }
+      ]
+    },
+    "crafting": {
+      "title": "Hideout Crafting Guides: Workbench Recipes & Laundry",
+      "description": "Hideout crafting guides: workbench levels, materials, first crafts, warm clothes, laundry gear, weapons, heaters, and Fuel saver.",
+      "intro": "The workbench starts at level 1 and can be upgraded twice. Early crafts include planks, beds, bandages, and laundry lines.",
+      "links": [
+        {
+          "label": "Hideout crafting recipes",
+          "href": "/guide/crafting/"
+        },
+        {
+          "label": "Hygiene, laundry, and showers",
+          "href": "/tags/hygiene/"
+        }
+      ]
+    },
+    "embers": {
+      "title": "Hideout Embers Guides: Earn, Shop, Classes & Codes",
+      "description": "Hideout Embers guides: day pay, wins, quests, login streaks, shop items, class unlocks, and why you can progress without codes.",
+      "intro": "Embers are Hideout's persistent currency. Earn them from days survived, wins, quests, login, jars, and achievements.",
+      "links": [
+        {
+          "label": "How to earn Embers",
+          "href": "/embers/earn-embers/"
+        },
+        {
+          "label": "Hideout Roblox Codes",
+          "href": "/codes/"
+        }
+      ]
+    },
+    "endless": {
+      "title": "Hideout Endless Mode: How to Start & Ember Rules",
+      "description": "Hideout Endless Mode guides: how to start a lap run from the lobby, Endless Line update notes, and why Endless awards no Embers.",
+      "intro": "Start Endless from an empty lobby pad. Endless counts laps and awards no Embers.",
+      "links": [
+        {
+          "label": "Hideout Endless Mode guide",
+          "href": "/guide/endless-mode/"
+        }
+      ]
+    },
+    "enemies": {
+      "title": "Hideout Enemies: Frostbitten Types, Brutes & Bosses",
+      "description": "Hideout enemy guides: Frostbitten HP and damage, night scaling, Runners, Throwers, Screamers, Brutes, and the three boss stops.",
+      "intro": "Most Hideout enemies are Frostbitten variants. Later nights add faster and heavier types, and three boss stops block the route.",
+      "links": [
+        {
+          "label": "Hideout Frostbitten enemies",
+          "href": "/enemies/frostbitten/"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Hideout FAQ Articles: Codes, Saves & Player Questions",
+      "description": "Hideout FAQ articles answering player questions about codes, saving progress, classes, Embers, and Endless Mode on Roblox.",
+      "intro": "These articles answer common Hideout questions. The FAQ page collects free-to-play, saves, codes, classes, and Endless Mode.",
+      "links": [
+        {
+          "label": "Hideout FAQ: saves, classes, and codes",
+          "href": "/faq/"
+        },
+        {
+          "label": "Hideout Roblox Codes",
+          "href": "/codes/"
+        }
+      ]
+    },
+    "guide": {
+      "title": "Hideout Guide Articles: Survival, Laundry & Crafting",
+      "description": "Hideout guide articles for beginners, washing clothes, crafting, cooking, and Endless Mode, with dated tables and verified steps.",
+      "intro": "Guide articles cover the first-run loop, laundry and showers, crafting, cooking, and Endless Mode.",
+      "links": [
+        {
+          "label": "Hideout guides hub",
+          "href": "/guide/"
+        },
+        {
+          "label": "Hygiene, laundry, and showers",
+          "href": "/tags/hygiene/"
+        }
+      ]
+    },
+    "hygiene": {
+      "title": "Hideout Hygiene Guide — Laundry, Showers & Cleanliness",
+      "description": "How to restore hygiene in Hideout: shower in the Wash car, wash dirty clothes, melt snow for water, and craft a washtub, clothes line, and drying rack.",
+      "intro": "Hygiene is one of Hideout's four needs. Restore it by showering in the Wash car and washing dirty clothes. Water comes from melted snow, and laundry gear includes a washtub, clothes line, and drying rack.",
+      "links": [
+        {
+          "label": "How to wash clothes in Hideout",
+          "href": "/guide/how-to-wash-clothes/"
+        },
+        {
+          "label": "Hideout crafting recipes",
+          "href": "/guide/crafting/"
+        },
+        {
+          "label": "Hideout train cars and the Wash car",
+          "href": "/train/train-cars/"
+        }
+      ]
+    },
+    "progression": {
+      "title": "Hideout Progression: Class Unlocks, Levels & Embers",
+      "description": "Hideout progression guides: class unlock order, player levels, Ember prices, talents, and what carries over after a run.",
+      "intro": "Progression is mostly classes, levels, and Embers. Saving keeps Embers, classes, and permanent purchases.",
+      "links": [
+        {
+          "label": "All 7 Hideout classes",
+          "href": "/classes/all-classes/"
+        },
+        {
+          "label": "How to earn Embers",
+          "href": "/embers/earn-embers/"
+        }
+      ]
+    },
+    "route": {
+      "title": "Hideout Route Guide: Pine Creek to Final Station",
+      "description": "Hideout route guides: the 8-leg run from Pine Creek to the Final Station, station slots, biomes, and the three boss stops.",
+      "intro": "A standard run is 8 legs from Pine Creek to the Final Station, usually about 80 minutes, with three boss stops along the way.",
+      "links": [
+        {
+          "label": "Hideout stations and route",
+          "href": "/stations/route/"
+        }
+      ]
+    },
+    "shop": {
+      "title": "Hideout Shop Guides: Passes, Sets & Ember Purchases",
+      "description": "Hideout shop guides: Ember purchases, passes, Hideout sets, modifiers, and which unlocks persist after saving was added.",
+      "intro": "The shop spends Embers on passes, sets, and modifiers. Permanent purchases carry over with saving.",
+      "links": [
+        {
+          "label": "Hideout Embers and shop",
+          "href": "/embers/earn-embers/"
+        }
+      ]
+    },
+    "stations": {
+      "title": "Hideout Stations: Route Stops, Biomes & Boss Legs",
+      "description": "Hideout station guides: Pine Creek start, random later stops, safe zones, biomes, and boss stops on the way to the Final Station.",
+      "intro": "Station 1 is always Pine Creek. Later in-between stations are random by slot, and stations are safe zones.",
+      "links": [
+        {
+          "label": "Hideout stations and route",
+          "href": "/stations/route/"
+        }
+      ]
+    },
+    "survival": {
+      "title": "Hideout Survival Guides: Hunger, Warmth, Rest, Hygiene",
+      "description": "Hideout survival guides for Hunger, Warmth, Rest, and Hygiene: food, heat, beds, showers, nights, and the first-run loop.",
+      "intro": "The four needs are Hunger, Warmth, Rest, and Hygiene. Cover them with food, heated cars, a real bed, and showers plus laundry.",
+      "links": [
+        {
+          "label": "Hideout beginner guide",
+          "href": "/guide/beginner-guide/"
+        },
+        {
+          "label": "Hygiene, laundry, and showers",
+          "href": "/tags/hygiene/"
+        }
+      ]
+    },
+    "tier-list": {
+      "title": "Hideout Tier Lists: Best Classes and Weapons Ranked",
+      "description": "Hideout tier lists ranking all 7 classes from S to C and the top guns and melee weapons for solo runs, crews, and Hard mode.",
+      "intro": "Class and weapon tier lists rank Hideout picks for solo runs, big crews, boss stops, and Hard mode.",
+      "links": [
+        {
+          "label": "Hideout class tier list",
+          "href": "/tier-list/class-tier-list/"
+        },
+        {
+          "label": "Hideout weapons and tier list",
+          "href": "/weapons/all-weapons/"
+        }
+      ]
+    },
+    "train": {
+      "title": "Hideout Train Guides: Cars, Coupling & Fuel Use",
+      "description": "Hideout train guides: every carriage, how to attach found cars, the 6-car limit, the Wash car for hygiene, and extra fuel burn.",
+      "intro": "Found cars couple at sidings. A full train holds 6 cars, and every extra carriage adds a little fuel use. The Wash car is the hygiene carriage.",
+      "links": [
+        {
+          "label": "Hideout train cars",
+          "href": "/train/train-cars/"
+        },
+        {
+          "label": "Hygiene, laundry, and showers",
+          "href": "/tags/hygiene/"
+        }
+      ]
+    },
+    "update": {
+      "title": "Hideout Update Notes: Endless Line & Christmas Event",
+      "description": "Hideout update notes for the Endless Line Christmas patch: Endless Mode, new found cars, dishes, furniture, and event dates.",
+      "intro": "The Endless Line update added Endless Mode, 8 found cars, 13 dishes, and 30 furniture. New item names are listed only when verified.",
+      "links": [
+        {
+          "label": "Hideout Endless Mode guide",
+          "href": "/guide/endless-mode/"
+        }
+      ]
+    },
+    "weapons": {
+      "title": "Hideout Weapons: Guns, Melee Stats & Tier List",
+      "description": "Hideout weapon guides: Pistol, SMG, shotguns, hunting rifle, melee tools, ammo caps, spawn locations, and the S-C tier list.",
+      "intro": "Hideout guns include the Pistol, SMG, shotguns, and Hunting rifle. Pine Creek always has a Pistol and a box of 9mm.",
+      "links": [
+        {
+          "label": "Hideout weapons and tier list",
+          "href": "/weapons/all-weapons/"
+        }
+      ]
+    }
   }
 }

@@ -19,27 +19,47 @@ faq:
 
 import Callout from '~/components/mdx/Callout.astro';
 
-Hygiene is one of Hideout's four needs, alongside Hunger, Warmth, and Rest. It drops over time and when you sleep rough. The verified restore method is to **shower in the Wash car and wash dirty clothes**. This page lists only those confirmed pieces. Exact button-by-button washing steps are not publicly documented yet, so this guide does not guess UI prompts.
+Hygiene is one of Hideout's four needs, alongside Hunger, Warmth, and Rest. It drops over time and when you sleep rough. Restore it by **showering in the Wash car and washing dirty clothes**. Laundry has two player-documented paths: the Wash car washing machine, or a crafted washtub plus a clothesline or drying rack. Both loops need water in the train tank.
 
-<Callout type="warn" title="Undocumented UI steps">
-  No fetched source gives the exact prompts for where dirty clothes come from, how the wash action starts, or how drying is confirmed. If a later patch documents those steps, this page will add them. Until then, use the Wash car, water, and craftable laundry items below.
+<Callout type="info" title="Community-verified laundry steps">
+  The button-by-button wash, dry, and hopper prompts below are community-verified player notes. The roughly 60-second washing-machine wait is a pre-Endless-Line developer estimate, not a live in-game timer. If a later patch changes a prompt, match the text on screen.
 </Callout>
+
+## How do you wash clothes in the washing machine?
+
+The Wash car is the found carriage for showers and laundry. If you have that car, use its washing machine:
+
+1. Take off your dirty clothes and hold them in your hand.
+2. Place them into the washing machine and turn on the power to start the cycle.
+3. Wait roughly **60 seconds** (pre-Endless-Line developer estimate), then collect the clean clothes.
+
+The washing machine draws water from the train's water tank. If the tank is empty, refill it at the snow hopper before you start a cycle.
+
+## How do you wash clothes in a washtub?
+
+If you have not found a Wash car yet, craft a washtub and dry the clothes yourself. Recipes are in the table below and on the [crafting guide](/guide/crafting/).
+
+1. Hold the dirty clothes and interact with the washtub. The prompt displays `WASH + <clothing name>`.
+2. When washing finishes, the game displays `Clothes washed. Hang them up to dry.`
+3. Hang the wet clothes on a clothesline or drying rack. The item card shows `Drying %` progress until the clothes are dry.
+
+The Clothes line and Drying rack are the Level 1 drying pieces. The Washtub is the Level 2 wash basin.
+
+## How do you refill the train water tank?
+
+Showers, the washing machine, and the washtub all need water. Community-verified refill steps:
+
+1. Locate the intake labeled `WATER / SNOW HOPPER` / `POUR IN HERE` beside the water tank.
+2. Use an iron bucket and a shovel to scoop snow.
+3. Pour the snow into the hopper so the washer and showers stay supplied.
+
+One walkthrough notes that **soap cleans you more** when you shower. Farmer and planting loops use the same filtered water to fill a watering can. Cooking pots and drinks also need water — see [cooking](/guide/cooking/).
 
 ## What is the Wash car?
 
 The Wash car is a found carriage described as **"Showers and laundry."** Attach found cars the same way as other carriages: see [train cars](/train/train-cars/). A full train holds 6 cars, and every extra car adds a little fuel use.
 
-If you have not found a Wash car yet, Level 2 crafting still offers a Bucket shower, Washtub, Water barrel, and Water filter. Recipes are on the [crafting guide](/guide/crafting/).
-
-## How do you get water for showers and washing?
-
-Water is required for showers and kitchen washing. Verified collection method:
-
-1. Scoop snow with a **shovel** and a **metal bucket**.
-2. Pour the snow into the locomotive's **water tank / filter**.
-3. Use the shower. One walkthrough notes that **soap cleans you more**.
-
-Farmer and planting loops use the same filtered water to fill a watering can. Cooking pots and drinks also need water — see [cooking](/guide/cooking/).
+If you have not found a Wash car yet, Level 2 crafting still offers a Bucket shower, Washtub, Water barrel, and Water filter.
 
 ## Which laundry items can you craft?
 
@@ -53,7 +73,13 @@ Farmer and planting loops use the same filtered water to fill a watering can. Co
 | Water barrel | Level 2 | 2 Metal sheet, 1 Metal pipe | — |
 | Water filter | Level 2 | 1 Rags, 1 Metal pipe, 2 Scrap metal, 1 Wood plank | — |
 
-The Clothes line and Drying rack are the verified drying pieces. The Washtub is the verified wash basin. Combine those with melted-snow water rather than inventing extra machines.
+## Why will laundry or a shower not start?
+
+Use these checks when a wash, dry, or shower prompt does not behave as expected:
+
+- **The prompt shows `WASH UP`.** That prompt is personal hygiene at a shower or sink. It cleans your character. It does not wash held clothes. For laundry, hold the dirty clothes and use the washing machine or the washtub `WASH + <clothing name>` prompt.
+- **The water tank is empty.** Refill through the snow hopper (`WATER / SNOW HOPPER` / `POUR IN HERE`) before you start the washer or washtub. Showers also fail without tank water.
+- **Clothes went missing.** Check inside the washing machine drum, on drying racks and clotheslines, and in your inventory. Wet clothes stay on the rack or line until `Drying %` finishes.
 
 ## How does hygiene fit the rest of survival?
 
